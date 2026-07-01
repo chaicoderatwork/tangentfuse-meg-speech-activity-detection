@@ -1,0 +1,73 @@
+/* arXiv/ar5iv-like reading layout on top of LaTeXML defaults */
+:root { color-scheme: light dark; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  background: #fafafa;
+  color: #1a1a1a;
+  line-height: 1.6;
+}
+
+/* Constrain content to a comfortable reading measure and center it */
+.ltx_page_main {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 24px 20px 80px;
+}
+
+.ltx_page_content { font-size: 1.02rem; }
+
+/* Top bar with PDF link */
+.tf-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  background: #ffffff;
+  border-bottom: 1px solid #e3e3e3;
+  font-size: 0.85rem;
+}
+.tf-topbar-label { color: #666; }
+.tf-topbar-pdf {
+  background: #b31b1b; /* arXiv red */
+  color: #fff !important;
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+.tf-topbar-pdf:hover { background: #911515; }
+
+/* Title block */
+.ltx_title_document { font-size: 1.7rem; line-height: 1.25; margin-top: 18px; }
+
+/* Figures: responsive, centered */
+.ltx_figure img, .ltx_graphics, img {
+  max-width: 100%;
+  height: auto;
+}
+.ltx_figure { text-align: center; }
+
+/* Tables scroll horizontally on small screens */
+.ltx_tabular { max-width: 100%; }
+.ltx_table { overflow-x: auto; }
+
+/* Math should not overflow */
+math { max-width: 100%; }
+
+/* Links */
+a { color: #b31b1b; }
+
+@media (prefers-color-scheme: dark) {
+  body { background: #14161a; color: #e6e6e6; }
+  .tf-topbar { background: #1b1e24; border-bottom-color: #2a2f38; }
+  .tf-topbar-label { color: #9aa4b2; }
+  a { color: #ff7a7a; }
+  /* keep figures readable on dark bg */
+  .ltx_figure img, img { background: #fff; border-radius: 4px; }
+}
